@@ -1,0 +1,11 @@
+
+# Godot generated files
+.godot/
+.android/
+
+# Rider / JetBrains local settings
+.idea/
+
+# Build and export files
+/export.cfg
+/export_presets.cfg
