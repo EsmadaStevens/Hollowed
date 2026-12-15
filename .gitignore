@@ -3,8 +3,10 @@
 .godot/
 .android/
 
-# Rider / JetBrains local settings
-.idea/
+# Rider / JetBrains – keep project config, skip personal files
+.idea/**/workspace.xml
+.idea/**/usage.statistics.xml
+.idea/**/shelf/
 
 # Build and export files
 /export.cfg
