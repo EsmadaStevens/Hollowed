@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ctpo0qu57cpun"]
 
+[ext_resource type="Script" uid="uid://dp45bop3aeylb" path="res://Scripts/Core/camera_3d.gd" id="1_8gbba"]
 [ext_resource type="PackedScene" uid="uid://dx787fkafqc30" path="res://Scenes/Map/facility.tscn" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://de285d4ks42s6" path="res://Scenes/Player/pete.tscn" id="2_bo1nx"]
 
@@ -22,10 +23,12 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2057946459]
 environment = SubResource("Environment_j64g3")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=957660674]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=957660674 node_paths=PackedStringArray("target")]
 transform = Transform3D(0.70710677, -0.4055798, 0.579228, 0, 0.81915206, 0.57357645, -0.70710677, -0.4055798, 0.579228, 15, 15, 15)
 projection = 1
-size = 32.0
+size = 14.0
+script = ExtResource("1_8gbba")
+target = NodePath("../Pete")
 
 [node name="Facility" parent="." unique_id=1035683562 instance=ExtResource("1_jjgbg")]
 
