@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ctpo0qu57cpun"]
 
 [ext_resource type="PackedScene" uid="uid://dx787fkafqc30" path="res://Scenes/Map/facility.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://de285d4ks42s6" path="res://Scenes/Player/pete.tscn" id="2_bo1nx"]
 
 [sub_resource type="Environment" id="Environment_j64g3"]
 background_mode = 1
@@ -27,3 +28,5 @@ projection = 1
 size = 32.0
 
 [node name="Facility" parent="." unique_id=1035683562 instance=ExtResource("1_jjgbg")]
+
+[node name="Pete" parent="." unique_id=1182721313 instance=ExtResource("2_bo1nx")]

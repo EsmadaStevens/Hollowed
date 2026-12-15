@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://de285d4ks42s6"]
+
+[ext_resource type="Script" uid="uid://cmvop7n82ylj" path="res://Scripts/Player/pete.gd" id="1_rcmi5"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_p5jkg"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rcmi5"]
+
+[node name="Pete" type="CharacterBody3D" unique_id=1182721313]
+script = ExtResource("1_rcmi5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=362579512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_p5jkg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2119436393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_rcmi5")
