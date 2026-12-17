@@ -1,13 +1,14 @@
 extends CharacterBody3D
 
-# The three moods
-enum State { PATROL, CHASE, SEARCH }
+enum State { PATROL, CHASE, SEARCH, INVESTIGATE }   # NEW: INVESTIGATE
 
 @export var patrol_points: Array[Node3D] = []
 @export var walk_speed: float = 2.0
-@export var chase_speed: float = 4.5        # faster than Pete walks, slower than his sprint
+@export var chase_speed: float = 4.5
+@export var investigate_speed: float = 3.0           # NEW
 @export var wait_time: float = 1.5
-@export var search_time: float = 4.0         # how long it looks around before giving up
+@export var search_time: float = 4.0
+@export var catch_distance: float = 1.2
 
 @export var player: Node3D
 @export var view_distance: float = 8.0
@@ -17,17 +18,33 @@ enum State { PATROL, CHASE, SEARCH }
 @onready var agent: NavigationAgent3D = $NavigationAgent3D
 
 var state := State.PATROL
-var last_known_position := Vector3.ZERO      # where Pete was last SEEN, not where he is
+var last_known_position := Vector3.ZERO
 
 var _current_point := 0
 var _wait_timer := 0.0
 var _search_timer := 0.0
+var _report_cooldown := 0.0                           # NEW: don't spam the Hive every frame
+
+func _ready() -> void:
+	Hive.sighting_reported.connect(_on_hive_sighting)
 
 func _physics_process(delta: float) -> void:
-	# Eyes first: if it sees Pete, remember the spot and chase
+	_report_cooldown -= delta
+
+	# TEMPORARY: touching Pete restarts the run (becomes the "Hollowed" ending later)
+	if player and global_position.distance_to(player.global_position) < catch_distance:
+		print("[HIVE] Pete was caught by ", name)
+		get_tree().reload_current_scene.call_deferred()
+		set_physics_process(false)
+		return
+
 	if can_see_player():
 		last_known_position = player.global_position
 		state = State.CHASE
+		# NEW: tell the Hive, at most once a second
+		if _report_cooldown <= 0.0:
+			Hive.report_sighting(last_known_position, self)
+			_report_cooldown = 1.0
 
 	match state:
 		State.PATROL:
@@ -36,13 +53,30 @@ func _physics_process(delta: float) -> void:
 			_chase()
 		State.SEARCH:
 			_search(delta)
+		State.INVESTIGATE:
+			_investigate()
 
 	if not is_on_floor():
 		velocity.y -= 9.8 * delta
 	move_and_slide()
 	_update_alert()
 
-# ---------- PATROL: walk the route ----------
+# NEW: what to do when ANOTHER infected reports Pete
+func _on_hive_sighting(reported_position: Vector3, reporter: Node) -> void:
+	if reporter == self:
+		return
+	if state == State.CHASE:
+		return
+	last_known_position = reported_position
+	state = State.INVESTIGATE
+
+# NEW: walk to the reported spot, then search there
+func _investigate() -> void:
+	var arrived := _move_towards(last_known_position, investigate_speed)
+	if arrived:
+		state = State.SEARCH
+		_search_timer = search_time
+
 func _patrol(delta: float) -> void:
 	if patrol_points.is_empty():
 		_stop()
@@ -56,31 +90,37 @@ func _patrol(delta: float) -> void:
 		_current_point = (_current_point + 1) % patrol_points.size()
 		_wait_timer = wait_time
 
-# ---------- CHASE: go to the last place Pete was seen ----------
 func _chase() -> void:
 	var arrived := _move_towards(last_known_position, chase_speed)
 	if arrived and not can_see_player():
 		state = State.SEARCH
 		_search_timer = search_time
 
-# ---------- SEARCH: stand and look around ----------
 func _search(delta: float) -> void:
 	_stop()
-	rotate_y(deg_to_rad(90) * delta)          # slowly turn on the spot
+	rotate_y(deg_to_rad(90) * delta)
 	_search_timer -= delta
 	if _search_timer <= 0.0:
 		state = State.PATROL
 
-# ---------- Helpers ----------
 func _move_towards(target: Vector3, speed: float) -> bool:
-	# Ask the pathfinder for the next step towards the target
-	agent.target_position = target
-	var next := agent.get_next_path_position()
-
+	# Arrived? Judge by flat distance only (ignore height)
 	var flat_distance := Vector2(target.x - global_position.x, target.z - global_position.z).length()
-	if agent.is_navigation_finished() or flat_distance < 0.6:
+	if flat_distance < 0.6:
 		_stop()
-		return true                            # arrived
+		return true
+
+	# Ask the pathfinder for a route
+	agent.target_position = target
+	agent.get_next_path_position()          # makes the agent calculate the route
+	var path := agent.get_current_navigation_path()
+
+	# Pick the first point on the route that isn't where I'm already standing
+	var next := target
+	for point in path:
+		if Vector2(point.x - global_position.x, point.z - global_position.z).length() > 0.3:
+			next = point
+			break
 
 	var dir := next - global_position
 	dir.y = 0
@@ -100,9 +140,15 @@ func _update_alert() -> void:
 		State.CHASE:
 			alert.visible = true
 			alert.text = "!"
+			alert.modulate = Color.YELLOW
 		State.SEARCH:
 			alert.visible = true
 			alert.text = "?"
+			alert.modulate = Color.YELLOW
+		State.INVESTIGATE:
+			alert.visible = true
+			alert.text = "?"
+			alert.modulate = Color(0.9, 0.1, 0.15)    # NEW: crimson = told by the Hive
 		_:
 			alert.visible = false
 

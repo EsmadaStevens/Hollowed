@@ -27,3 +27,16 @@ shape = SubResource("CapsuleShape3D_ax5w1")
 [node name="Nose" type="MeshInstance3D" parent="." unique_id=1551285117]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.5)
 mesh = SubResource("BoxMesh_j64g3")
+
+[node name="Alert" type="Label3D" parent="." unique_id=1518205026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+visible = false
+pixel_size = 0.015
+billboard = 1
+modulate = Color(1, 0.93333334, 0, 1)
+text = "!"
+font_size = 128
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=50413286]
+path_desired_distance = 0.5
+target_desired_distance = 0.5
