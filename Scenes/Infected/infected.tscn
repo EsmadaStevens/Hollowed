@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bowte3pvhrrcb"]
+
+[ext_resource type="Script" uid="uid://v2is8hvby1uk" path="res://Scripts/AI/infected.gd" id="1_ax5w1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d8uyj"]
+albedo_color = Color(0.6164615, 0.09036392, 0.14140323, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_y8o1g"]
+material = SubResource("StandardMaterial3D_d8uyj")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ax5w1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_j64g3"]
+size = Vector3(0.3, 0.2, 0.3)
+
+[node name="Infected" type="CharacterBody3D" unique_id=635396586]
+script = ExtResource("1_ax5w1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=492874870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_y8o1g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1562487945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_ax5w1")
+
+[node name="Nose" type="MeshInstance3D" parent="." unique_id=1551285117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.5)
+mesh = SubResource("BoxMesh_j64g3")

@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://ctpo0qu57cpun"]
 
-[ext_resource type="Script" uid="uid://dp45bop3aeylb" path="res://Scripts/Core/camera_3d.gd" id="1_8gbba"]
 [ext_resource type="PackedScene" uid="uid://dx787fkafqc30" path="res://Scenes/Map/facility.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://dp45bop3aeylb" path="res://Scripts/Core/follow_camera.gd" id="1_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://de285d4ks42s6" path="res://Scenes/Player/pete.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://bowte3pvhrrcb" path="res://Scenes/Infected/infected.tscn" id="4_kry3j"]
 
 [sub_resource type="Environment" id="Environment_j64g3"]
 background_mode = 1
@@ -27,9 +28,24 @@ environment = SubResource("Environment_j64g3")
 transform = Transform3D(0.70710677, -0.4055798, 0.579228, 0, 0.81915206, 0.57357645, -0.70710677, -0.4055798, 0.579228, 15, 15, 15)
 projection = 1
 size = 14.0
-script = ExtResource("1_8gbba")
+script = ExtResource("1_jjvhh")
 target = NodePath("../Pete")
 
 [node name="Facility" parent="." unique_id=1035683562 instance=ExtResource("1_jjgbg")]
 
 [node name="Pete" parent="." unique_id=1182721313 instance=ExtResource("2_bo1nx")]
+
+[node name="Infected" parent="." unique_id=635396586 node_paths=PackedStringArray("patrol_points") instance=ExtResource("4_kry3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9)
+patrol_points = [NodePath("../InfectedARoute/Point1"), NodePath("../InfectedARoute/Point2"), NodePath("../InfectedARoute/Point3")]
+
+[node name="InfectedARoute" type="Node3D" parent="." unique_id=331610174]
+
+[node name="Point1" type="Marker3D" parent="InfectedARoute" unique_id=1944600300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9)
+
+[node name="Point2" type="Marker3D" parent="InfectedARoute" unique_id=1689342560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 9)
+
+[node name="Point3" type="Marker3D" parent="InfectedARoute" unique_id=877514039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 13)
