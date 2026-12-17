@@ -63,12 +63,34 @@ func _physics_process(delta: float) -> void:
 
 # NEW: what to do when ANOTHER infected reports Pete
 func _on_hive_sighting(reported_position: Vector3, reporter: Node) -> void:
-	if reporter == self:
+	if reporter == self or state == State.CHASE:
 		return
+	# Show the message travelling through the Hive, then react
+	await _show_pulse_from(reporter as Node3D)
 	if state == State.CHASE:
-		return
+		return                      # spotted Pete itself while waiting
 	last_known_position = reported_position
 	state = State.INVESTIGATE
+
+func _show_pulse_from(sender: Node3D) -> void:
+	# Build a small glowing crimson orb in code
+	var orb := MeshInstance3D.new()
+	var sphere := SphereMesh.new()
+	sphere.radius = 0.2
+	sphere.height = 0.4
+	var glow := StandardMaterial3D.new()
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED   # ignores shadows, always bright
+	glow.albedo_color = Color(0.9, 0.1, 0.15)
+	sphere.material = glow
+	orb.mesh = sphere
+	get_tree().current_scene.add_child(orb)
+
+	# Fly it from the sender's head to mine
+	orb.global_position = sender.global_position + Vector3.UP * 2.0
+	var tween := create_tween()
+	tween.tween_property(orb, "global_position", global_position + Vector3.UP * 2.0, 0.6)
+	await tween.finished
+	orb.queue_free()
 
 # NEW: walk to the reported spot, then search there
 func _investigate() -> void:
