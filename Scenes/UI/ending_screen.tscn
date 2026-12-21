@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://f1kh2feh7ht2"]
+
+[ext_resource type="Script" uid="uid://ct0ukwuqfwde0" path="res://Scripts/Core/ending_screen.gd" id="1_lyxle"]
+
+[node name="EndingScreen" type="CanvasLayer" unique_id=1960368967]
+process_mode = 3
+layer = 10
+script = ExtResource("1_lyxle")
+
+[node name="Background" type="ColorRect" parent="." unique_id=463608153]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Dialogue" type="Label" parent="." unique_id=509033352]
+custom_minimum_size = Vector2(600, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Prompt" type="Label" parent="." unique_id=1396199676]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -89.0
+offset_right = -2.0
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1

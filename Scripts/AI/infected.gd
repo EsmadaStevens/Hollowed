@@ -33,10 +33,9 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_report_cooldown -= delta
 
-	# TEMPORARY: touching Pete restarts the run (becomes the "Hollowed" ending later)
+	# Touching Pete ends the run with the "Hollowed" ending
 	if player and global_position.distance_to(player.global_position) < catch_distance:
-		print("[HIVE] Pete was caught by ", name)
-		get_tree().reload_current_scene.call_deferred()
+		get_tree().call_group("game_manager", "on_pete_caught", str(name))
 		set_physics_process(false)
 		return
 

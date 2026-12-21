@@ -5,36 +5,32 @@ signal objective_changed(text: String)
 
 @export var archive_scene: PackedScene
 @export var archive_spawns: Array[Node3D] = []
-@export var extraction: Area3D                   # NEW
+@export var extraction: Area3D
+@export var ending_screen: CanvasLayer          # NEW
 @export var countdown_seconds: float = 120.0
 
 var has_archive := false
 var _seconds_left: float = 0.0
-var _has_escaped: bool = false
-var _detonation_started: bool = false
+var _game_over := false                         # true once any ending has started
 
 func _ready() -> void:
+	add_to_group("game_manager")                # lets the infected find us (see infected.gd)
 	_seconds_left = countdown_seconds
 	time_changed.emit(_seconds_left)
 	objective_changed.emit("Find the research archive")
-	# NEW: extraction stays hidden until Pete has the archive
 	extraction.visible = false
 	extraction.body_entered.connect(_on_extraction_entered)
 	_spawn_archive()
 
 func _process(delta: float) -> void:
-	if _has_escaped or _detonation_started:
+	if _game_over:
 		return
-
-	var previous_seconds_left: float = _seconds_left
+	var previous: float = _seconds_left
 	_seconds_left = maxf(_seconds_left - delta, 0.0)
-	if _seconds_left != previous_seconds_left:
+	if _seconds_left != previous:
 		time_changed.emit(_seconds_left)
-
 	if _seconds_left <= 0.0:
-		_detonation_started = true
-		print("[GAME] DETONATION: Pete was left behind")
-		get_tree().reload_current_scene.call_deferred()
+		_end_run("left_behind")
 
 func _spawn_archive() -> void:
 	if archive_scene == null or archive_spawns.is_empty():
@@ -49,17 +45,27 @@ func _spawn_archive() -> void:
 
 func _on_archive_collected() -> void:
 	has_archive = true
-	extraction.visible = true                    # NEW: light up the exit
+	extraction.visible = true
 	objective_changed.emit("Reach extraction at the Dock")
 	print("[GAME] Pete has the archive. Get to extraction!")
 
-# NEW: what happens when someone steps on the pad
 func _on_extraction_entered(body: Node3D) -> void:
-	if _has_escaped or _detonation_started or not body.is_in_group("player"):
+	if _game_over or not body.is_in_group("player"):
 		return
 	if has_archive:
-		_has_escaped = true
-		print("[GAME] ESCAPED with the archive!")
-		get_tree().reload_current_scene.call_deferred()   # TEMPORARY: becomes the Extraction ending
+		_end_run("extracted")
 	else:
 		print("[GAME] Extraction locked: find the archive first")
+
+# Called by an infected when it catches Pete
+func on_pete_caught(caught_by: String) -> void:
+	print("[GAME] Pete was caught by ", caught_by)
+	_end_run("caught")
+
+# Every ending goes through here, so only ONE ending can ever happen per run
+func _end_run(ending: String) -> void:
+	if _game_over:
+		return
+	_game_over = true
+	print("[GAME] Run ended: ", ending)
+	ending_screen.play(ending)

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://de285d4ks42s6" path="res://Scenes/Player/pete.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://bowte3pvhrrcb" path="res://Scenes/Infected/infected.tscn" id="4_kry3j"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" uid="uid://f1kh2feh7ht2" path="res://Scenes/UI/ending_screen.tscn" id="9_ynf5e"]
 
 [sub_resource type="Environment" id="Environment_j64g3"]
 background_mode = 1
@@ -31,11 +32,12 @@ size = Vector2(4, 4)
 [sub_resource type="BoxShape3D" id="BoxShape3D_d1ilt"]
 size = Vector3(4, 2, 4)
 
-[node name="Main" type="Node3D" unique_id=1742405244 node_paths=PackedStringArray("archive_spawns", "extraction")]
+[node name="Main" type="Node3D" unique_id=1742405244 node_paths=PackedStringArray("archive_spawns", "extraction", "ending_screen")]
 script = ExtResource("1_21xkr")
 archive_scene = ExtResource("2_6bp64")
 archive_spawns = [NodePath("ArchiveSpawns/Lab"), NodePath("ArchiveSpawns/Reactor"), NodePath("ArchiveSpawns/Secondary")]
 extraction = NodePath("Extraction")
+ending_screen = NodePath("EndingScreen")
 
 [node name="Debris1" parent="." unique_id=221292464 instance=ExtResource("2_344ge")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -1)
@@ -135,3 +137,5 @@ shape = SubResource("BoxShape3D_d1ilt")
 
 [node name="HUD" parent="." unique_id=752634063 node_paths=PackedStringArray("game_manager") instance=ExtResource("5_hud")]
 game_manager = NodePath("..")
+
+[node name="EndingScreen" parent="." unique_id=1960368967 instance=ExtResource("9_ynf5e")]
