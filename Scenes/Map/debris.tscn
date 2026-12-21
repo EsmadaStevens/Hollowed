@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dnw688rk1q8oi"]
+
+[ext_resource type="Script" uid="uid://dj1i7h6ei7w7x" path="res://Scripts/World/debris.gd" id="1_v4elk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v4elk"]
+albedo_color = Color(0.4486602, 0.51061374, 0.6648383, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ormrm"]
+size = Vector3(1.6, 0.08, 1.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rf2d3"]
+size = Vector3(1.6, 1, 1.6)
+
+[node name="Debris" type="Area3D" unique_id=221292464]
+script = ExtResource("1_v4elk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1175048796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+material_override = SubResource("StandardMaterial3D_v4elk")
+mesh = SubResource("BoxMesh_ormrm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1990644249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_rf2d3")

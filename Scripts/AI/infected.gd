@@ -28,6 +28,7 @@ var _stuck_timer := 0.0
 
 func _ready() -> void:
 	Hive.sighting_reported.connect(_on_hive_sighting)
+	Hive.noise_reported.connect(_on_noise_heard)
 
 func _physics_process(delta: float) -> void:
 	_report_cooldown -= delta
@@ -75,6 +76,17 @@ func _on_hive_sighting(reported_position: Vector3, reporter: Node) -> void:
 	last_known_position = NavigationServer3D.map_get_closest_point(
 			agent.get_navigation_map(), reported_position + offset)
 	state = State.INVESTIGATE
+
+# Heard something? Go and look, if it was close enough
+func _on_noise_heard(noise_position: Vector3, loudness: float) -> void:
+	if state == State.CHASE:
+		return                                   # busy chasing what I can see
+	if global_position.distance_to(noise_position) > loudness:
+		return                                   # too far away to hear it
+	var offset := Vector3(randf_range(-1.0, 1.0), 0, randf_range(-1.0, 1.0))
+	last_known_position = NavigationServer3D.map_get_closest_point(
+			agent.get_navigation_map(), noise_position + offset)
+	state = State.INVESTIGATE	
 
 func _show_pulse_from(sender: Node3D) -> void:
 	# Build a small glowing crimson orb in code

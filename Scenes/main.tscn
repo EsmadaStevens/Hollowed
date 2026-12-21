@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dx787fkafqc30" path="res://Scenes/Map/facility.tscn" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://dp45bop3aeylb" path="res://Scripts/Core/follow_camera.gd" id="1_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://c1sdw2vjpluj6" path="res://Scenes/Objectives/archive.tscn" id="2_6bp64"]
+[ext_resource type="PackedScene" uid="uid://dnw688rk1q8oi" path="res://Scenes/Map/debris.tscn" id="2_344ge"]
 [ext_resource type="PackedScene" uid="uid://de285d4ks42s6" path="res://Scenes/Player/pete.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://bowte3pvhrrcb" path="res://Scenes/Infected/infected.tscn" id="4_kry3j"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/hud.tscn" id="5_hud"]
@@ -35,6 +36,12 @@ script = ExtResource("1_21xkr")
 archive_scene = ExtResource("2_6bp64")
 archive_spawns = [NodePath("ArchiveSpawns/Lab"), NodePath("ArchiveSpawns/Reactor"), NodePath("ArchiveSpawns/Secondary")]
 extraction = NodePath("Extraction")
+
+[node name="Debris1" parent="." unique_id=221292464 instance=ExtResource("2_344ge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -1)
+
+[node name="Debris2" parent="." unique_id=1350714097 instance=ExtResource("2_344ge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 1)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1800490024]
 transform = Transform3D(0.8660254, -0.38302222, 0.32139382, 0, 0.64278764, 0.76604444, -0.5, -0.66341394, 0.5566704, 0, -0.5, 0)
