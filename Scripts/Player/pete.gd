@@ -3,6 +3,9 @@ extends CharacterBody3D
 @export var walk_speed: float = 4.0
 @export var sprint_speed: float = 7.0
 
+func _ready() -> void:
+	add_to_group("player")
+
 func _physics_process(delta: float) -> void:
 	# 1. Read the keys as a direction (left/right, forward/back)
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
