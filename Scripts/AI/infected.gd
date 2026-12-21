@@ -24,6 +24,7 @@ var _current_point := 0
 var _wait_timer := 0.0
 var _search_timer := 0.0
 var _report_cooldown := 0.0                           # NEW: don't spam the Hive every frame
+var _stuck_timer := 0.0
 
 func _ready() -> void:
 	Hive.sighting_reported.connect(_on_hive_sighting)
@@ -69,7 +70,10 @@ func _on_hive_sighting(reported_position: Vector3, reporter: Node) -> void:
 	await _show_pulse_from(reporter as Node3D)
 	if state == State.CHASE:
 		return                      # spotted Pete itself while waiting
-	last_known_position = reported_position
+	# Spread out: each infected searches a slightly different spot near the report
+	var offset := Vector3(randf_range(-2.5, 2.5), 0, randf_range(-2.5, 2.5))
+	last_known_position = NavigationServer3D.map_get_closest_point(
+			agent.get_navigation_map(), reported_position + offset)
 	state = State.INVESTIGATE
 
 func _show_pulse_from(sender: Node3D) -> void:
@@ -126,24 +130,25 @@ func _search(delta: float) -> void:
 		state = State.PATROL
 
 func _move_towards(target: Vector3, speed: float) -> bool:
-	# Arrived? Judge by flat distance only (ignore height)
+	# 1. Arrived? Judge by flat distance only (ignore height)
 	var flat_distance := Vector2(target.x - global_position.x, target.z - global_position.z).length()
 	if flat_distance < 0.6:
 		_stop()
 		return true
 
-	# Ask the pathfinder for a route
+	# 2. Ask the pathfinder for a route
 	agent.target_position = target
 	agent.get_next_path_position()          # makes the agent calculate the route
 	var path := agent.get_current_navigation_path()
 
-	# Pick the first point on the route that isn't where I'm already standing
+	# 3. Pick the first point on the route that isn't where I'm already standing
 	var next := target
 	for point in path:
 		if Vector2(point.x - global_position.x, point.z - global_position.z).length() > 0.3:
 			next = point
 			break
 
+	# 4. Walk towards it and face it
 	var dir := next - global_position
 	dir.y = 0
 	if dir.length() > 0.01:
@@ -151,6 +156,16 @@ func _move_towards(target: Vector3, speed: float) -> bool:
 		velocity.x = dir.x * speed
 		velocity.z = dir.z * speed
 		look_at(global_position + dir, Vector3.UP)
+
+	# 5. Stuck check: trying to move but hardly moving (e.g. another infected in the way)
+	if get_real_velocity().length() < 0.3:
+		_stuck_timer += get_physics_process_delta_time()
+		if _stuck_timer > 1.0:
+			_stuck_timer = 0.0
+			_stop()
+			return true
+	else:
+		_stuck_timer = 0.0
 	return false
 
 func _stop() -> void:

@@ -36,17 +36,41 @@ target = NodePath("../Pete")
 [node name="InfectedC" parent="." unique_id=635396586 node_paths=PackedStringArray("patrol_points", "player") instance=ExtResource("4_kry3j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -12)
 patrol_points = [NodePath("../InfectedCRoute/Point1"), NodePath("../InfectedCRoute/Point2")]
+walk_speed = null
+chase_speed = null
+investigate_speed = null
+wait_time = null
+search_time = null
+catch_distance = null
 player = NodePath("../Pete")
+view_distance = null
+view_angle = null
 
 [node name="InfectedB" parent="." unique_id=85222679 node_paths=PackedStringArray("patrol_points", "player") instance=ExtResource("4_kry3j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 0.6)
 patrol_points = [NodePath("../InfectedBRoute/Point1"), NodePath("../InfectedBRoute/Point2")]
+walk_speed = null
+chase_speed = null
+investigate_speed = null
+wait_time = null
+search_time = null
+catch_distance = null
 player = NodePath("../Pete")
+view_distance = null
+view_angle = null
 
 [node name="InfectedA" parent="." unique_id=446509674 node_paths=PackedStringArray("patrol_points", "player") instance=ExtResource("4_kry3j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9)
 patrol_points = [NodePath("../InfectedARoute/Point1"), NodePath("../InfectedARoute/Point2"), NodePath("../InfectedARoute/Point3")]
+walk_speed = null
+chase_speed = null
+investigate_speed = null
+wait_time = null
+search_time = null
+catch_distance = null
 player = NodePath("../Pete")
+view_distance = null
+view_angle = null
 
 [node name="InfectedARoute" type="Node3D" parent="." unique_id=331610174]
 
