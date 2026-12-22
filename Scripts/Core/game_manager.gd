@@ -14,6 +14,7 @@ var _seconds_left: float = 0.0
 var _game_over := false                         # true once any ending has started
 
 func _ready() -> void:
+	Hive.reset()
 	add_to_group("game_manager")                # lets the infected find us (see infected.gd)
 	_seconds_left = countdown_seconds
 	time_changed.emit(_seconds_left)

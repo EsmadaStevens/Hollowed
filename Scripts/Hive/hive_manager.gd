@@ -7,6 +7,7 @@ var last_known_position := Vector3.ZERO
 var reports_sent := 0                     # we'll use this for the Scouting Report later
 
 func report_sighting(position: Vector3, reporter: Node) -> void:
+	add_awareness(10.0)
 	last_known_position = position
 	reports_sent += 1
 	print("[HIVE] ", reporter.name, " reported Pete at ", position.round())
@@ -18,6 +19,7 @@ var noises_made := 0                      # for the Scouting Report later
 
 # Anything that makes a sound calls this. "loudness" = how far it carries, in metres
 func report_noise(position: Vector3, loudness: float) -> void:
+	add_awareness(loudness * 0.25)
 	noises_made += 1
 	print("[HIVE] Noise at ", position.round(), " (carries ", loudness, " m)")
 	_show_ripple(position, loudness)
@@ -45,3 +47,30 @@ func _show_ripple(position: Vector3, loudness: float) -> void:
 	tween.tween_property(ring, "scale", Vector3(loudness, 1, loudness), 0.8)
 	tween.tween_property(mat, "albedo_color:a", 0.0, 0.8)
 	tween.chain().tween_callback(ring.queue_free)
+
+signal awareness_changed(value: float)
+
+@export var passive_rise_per_second: float = 0.4   # creeps up even if Pete is perfect
+var awareness := 0.0                                 # 0 = calm, 100 = fully alerted
+
+func _process(delta: float) -> void:
+	add_awareness(passive_rise_per_second * delta)
+
+func add_awareness(amount: float) -> void:
+	awareness = clampf(awareness + amount, 0.0, 100.0)
+	awareness_changed.emit(awareness)
+
+# How much faster the infected move (1.0 = normal, 1.35 = at full awareness)
+func get_speed_multiplier() -> float:
+	return lerpf(1.0, 1.35, awareness / 100.0)
+
+# How much further they see (1.0 = normal, 1.25 = at full awareness)
+func get_vision_multiplier() -> float:
+	return lerpf(1.0, 1.25, awareness / 100.0)
+
+# A new run starts with a calm Hive
+func reset() -> void:
+	awareness = 0.0
+	reports_sent = 0
+	noises_made = 0
+	awareness_changed.emit(awareness)

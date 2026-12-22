@@ -164,8 +164,8 @@ func _move_towards(target: Vector3, speed: float) -> bool:
 	dir.y = 0
 	if dir.length() > 0.01:
 		dir = dir.normalized()
-		velocity.x = dir.x * speed
-		velocity.z = dir.z * speed
+		velocity.x = dir.x * speed * Hive.get_speed_multiplier()
+		velocity.z = dir.z * speed * Hive.get_speed_multiplier()
 		look_at(global_position + dir, Vector3.UP)
 
 	# 5. Stuck check: trying to move but hardly moving (e.g. another infected in the way)
@@ -206,7 +206,7 @@ func can_see_player() -> bool:
 	var eye := global_position + Vector3.UP * 1.5
 	var target := player.global_position + Vector3.UP * 1.0
 	var to_player := target - eye
-	if to_player.length() > view_distance:
+	if to_player.length() > view_distance * Hive.get_vision_multiplier():
 		return false
 	var forward := -global_transform.basis.z
 	var flat := Vector3(to_player.x, 0, to_player.z).normalized()
@@ -216,3 +216,4 @@ func can_see_player() -> bool:
 	query.exclude = [get_rid()]
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	return hit.is_empty() or hit["collider"] == player
+	print(Hive.awareness)
