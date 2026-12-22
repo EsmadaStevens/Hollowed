@@ -47,4 +47,6 @@ After an automatic restart, every infected froze.
 
 ## What I learned
 
+Junie's summary listed the wrong files (+1 −1); git diff --stat showed the real changes. Lesson: check the diff, not the summary.
+Dragging a script onto a node silently replaced Main's script; found it by searching files for debris.gd.
 *TODO*

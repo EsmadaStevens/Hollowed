@@ -35,7 +35,7 @@ size = Vector3(4, 2, 4)
 [node name="Main" type="Node3D" unique_id=1742405244 node_paths=PackedStringArray("archive_spawns", "extraction", "ending_screen")]
 script = ExtResource("1_21xkr")
 archive_scene = ExtResource("2_6bp64")
-archive_spawns = [NodePath("ArchiveSpawns/Lab"), NodePath("ArchiveSpawns/Reactor"), NodePath("ArchiveSpawns/Secondary")]
+archive_spawns = [NodePath("ArchiveSpawns/Storage"), NodePath("ArchiveSpawns/Reactor"), NodePath("ArchiveSpawns/Secondary")]
 extraction = NodePath("Extraction")
 ending_screen = NodePath("EndingScreen")
 
@@ -55,11 +55,12 @@ environment = SubResource("Environment_j64g3")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=957660674 node_paths=PackedStringArray("target")]
 transform = Transform3D(0.70710677, -0.4055798, 0.579228, 0, 0.81915206, 0.57357645, -0.70710677, -0.4055798, 0.579228, 15, 15, 15)
 projection = 1
-size = 14.0
+size = 11.0
 script = ExtResource("1_jjvhh")
 target = NodePath("../Pete")
 
 [node name="Pete" parent="." unique_id=1182721313 instance=ExtResource("2_bo1nx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -13)
 
 [node name="InfectedC" parent="." unique_id=635396586 node_paths=PackedStringArray("patrol_points", "player") instance=ExtResource("4_kry3j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -12)
@@ -79,10 +80,10 @@ player = NodePath("../Pete")
 [node name="InfectedARoute" type="Node3D" parent="." unique_id=331610174]
 
 [node name="Point1" type="Marker3D" parent="InfectedARoute" unique_id=1944600300]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 0)
 
 [node name="Point2" type="Marker3D" parent="InfectedARoute" unique_id=1689342560]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
 
 [node name="Point3" type="Marker3D" parent="InfectedARoute" unique_id=877514039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 13)
@@ -111,18 +112,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 12)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -12)
 
 [node name="Point2" type="Marker3D" parent="InfectedCRoute" unique_id=1634726426]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -9)
 
 [node name="ArchiveSpawns" type="Node3D" parent="." unique_id=1638793601]
 
-[node name="Lab" type="Marker3D" parent="ArchiveSpawns" unique_id=253278588]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -12)
+[node name="Storage" type="Marker3D" parent="ArchiveSpawns" unique_id=253278588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 9)
 
 [node name="Reactor" type="Marker3D" parent="ArchiveSpawns" unique_id=1855611269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13)
 
 [node name="Secondary" type="Marker3D" parent="ArchiveSpawns" unique_id=1009953582]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 8)
 
 [node name="Extraction" type="Area3D" parent="." unique_id=712430313]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -9)

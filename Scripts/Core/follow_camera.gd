@@ -3,12 +3,12 @@ extends Camera3D
 @export var target: Node3D           # who to follow (Pete)
 @export var follow_speed: float = 5.0
 
-var offset: Vector3
+@export var offset := Vector3(15, 15, 15)   # always sit this far from Pete
 
 func _ready() -> void:
-	# Remember how far the camera starts from Pete, and keep that distance
+	# Jump straight to Pete at the start, wherever he spawns
 	if target:
-		offset = global_position - target.global_position
+		global_position = target.global_position + offset
 
 func _process(delta: float) -> void:
 	if target == null:
