@@ -40,3 +40,17 @@ font_size = 128
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=50413286]
 path_desired_distance = 0.5
 target_desired_distance = 0.5
+
+[node name="NameTag" type="Label3D" parent="." unique_id=40493891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+billboard = 1
+modulate = Color(0.5513575, 0.551358, 0.5513578, 1)
+font_size = 48
+
+[node name="RadioSignal" type="Label3D" parent="." unique_id=1758237684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+visible = false
+billboard = 1
+modulate = Color(0.8784314, 0.6745098, 0, 1)
+text = "((•))"
+font_size = 72

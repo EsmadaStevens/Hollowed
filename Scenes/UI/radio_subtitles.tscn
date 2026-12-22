@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://be0ponp75nwsh"]
+
+[ext_resource type="Script" uid="uid://mnyrjfku1asf" path="res://Scripts/Core/radio_subtitles.gd" id="1_um2qq"]
+
+[node name="RadioSubtitles" type="CanvasLayer" unique_id=486444082]
+layer = 5
+script = ExtResource("1_um2qq")
+
+[node name="Subtitle" type="Label" parent="." unique_id=599208491]
+custom_minimum_size = Vector2(600, 0)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.0
+offset_top = -125.0
+offset_right = 4.0
+offset_bottom = -63.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+autowrap_mode = 2

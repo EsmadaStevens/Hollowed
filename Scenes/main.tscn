@@ -6,9 +6,15 @@
 [ext_resource type="PackedScene" uid="uid://c1sdw2vjpluj6" path="res://Scenes/Objectives/archive.tscn" id="2_6bp64"]
 [ext_resource type="PackedScene" uid="uid://dnw688rk1q8oi" path="res://Scenes/Map/debris.tscn" id="2_344ge"]
 [ext_resource type="PackedScene" uid="uid://de285d4ks42s6" path="res://Scenes/Player/pete.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://dsyuc67v7tn3g" path="res://Scenes/Map/radio_trigger.tscn" id="3_d1ilt"]
 [ext_resource type="PackedScene" uid="uid://bowte3pvhrrcb" path="res://Scenes/Infected/infected.tscn" id="4_kry3j"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/hud.tscn" id="5_hud"]
 [ext_resource type="PackedScene" uid="uid://f1kh2feh7ht2" path="res://Scenes/UI/ending_screen.tscn" id="9_ynf5e"]
+[ext_resource type="PackedScene" uid="uid://be0ponp75nwsh" path="res://Scenes/UI/radio_subtitles.tscn" id="10_hptm8"]
+
+[sub_resource type="GDScript" id="GDScript_d1ilt"]
+script/source = "extends Area3D
+"
 
 [sub_resource type="Environment" id="Environment_j64g3"]
 background_mode = 1
@@ -38,6 +44,11 @@ archive_scene = ExtResource("2_6bp64")
 archive_spawns = [NodePath("ArchiveSpawns/Storage"), NodePath("ArchiveSpawns/Reactor"), NodePath("ArchiveSpawns/Secondary")]
 extraction = NodePath("Extraction")
 ending_screen = NodePath("EndingScreen")
+countdown_seconds = null
+
+[node name="JammedTrigger" parent="." unique_id=1755483431 instance=ExtResource("3_d1ilt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -9)
+script = SubResource("GDScript_d1ilt")
 
 [node name="Debris1" parent="." unique_id=221292464 instance=ExtResource("2_344ge")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -1)
@@ -62,10 +73,12 @@ target = NodePath("../Pete")
 [node name="Pete" parent="." unique_id=1182721313 instance=ExtResource("2_bo1nx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -13)
 
-[node name="InfectedC" parent="." unique_id=635396586 node_paths=PackedStringArray("patrol_points", "player") instance=ExtResource("4_kry3j")]
+[node name="Vance" parent="." unique_id=635396586 node_paths=PackedStringArray("patrol_points", "player") instance=ExtResource("4_kry3j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -12)
 patrol_points = [NodePath("../InfectedCRoute/Point1"), NodePath("../InfectedCRoute/Point2")]
 player = NodePath("../Pete")
+name_tag_text = "DR. VANCE"
+radio_speaker = "VANCE"
 
 [node name="InfectedB" parent="." unique_id=85222679 node_paths=PackedStringArray("patrol_points", "player") instance=ExtResource("4_kry3j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 0.6)
@@ -140,3 +153,5 @@ shape = SubResource("BoxShape3D_d1ilt")
 game_manager = NodePath("..")
 
 [node name="EndingScreen" parent="." unique_id=1960368967 instance=ExtResource("9_ynf5e")]
+
+[node name="RadioSubtitles" parent="." unique_id=486444082 instance=ExtResource("10_hptm8")]

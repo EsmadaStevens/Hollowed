@@ -1,0 +1,22 @@
+extends CanvasLayer
+
+# Each speaker has their own colour so players learn who's talking
+const SPEAKER_COLOURS := {
+	"COMMAND": Color(0.6, 0.85, 1.0),
+	"PETE": Color(1, 1, 1),
+	"VANCE": Color(1.0, 0.8, 0.4),
+	}
+
+@onready var _label: Label = $Subtitle
+
+func _ready() -> void:
+	_label.text = ""
+	Radio.line_started.connect(_on_line_started)
+	Radio.line_finished.connect(_on_line_finished)
+
+func _on_line_started(speaker: String, text: String) -> void:
+	_label.text = "%s: %s" % [speaker, text]
+	_label.modulate = SPEAKER_COLOURS.get(speaker, Color(1, 1, 1))
+
+func _on_line_finished() -> void:
+	_label.text = ""

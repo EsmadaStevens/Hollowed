@@ -15,6 +15,8 @@ var _game_over := false                         # true once any ending has start
 
 func _ready() -> void:
 	Hive.reset()
+	Radio.reset()
+	Radio.play("opening")
 	add_to_group("game_manager")                # lets the infected find us (see infected.gd)
 	_seconds_left = countdown_seconds
 	time_changed.emit(_seconds_left)
@@ -28,6 +30,9 @@ func _process(delta: float) -> void:
 		return
 	var previous: float = _seconds_left
 	_seconds_left = maxf(_seconds_left - delta, 0.0)
+	# Vance checks in about 25 seconds into the run
+	if countdown_seconds - _seconds_left > 25.0:
+		Radio.play("vance_reactor")
 	if _seconds_left != previous:
 		time_changed.emit(_seconds_left)
 	if _seconds_left <= 0.0:
@@ -49,6 +54,7 @@ func _on_archive_collected() -> void:
 	extraction.visible = true
 	objective_changed.emit("Reach extraction at the Dock")
 	print("[GAME] Pete has the archive. Get to extraction!")
+	Radio.play("archive_found", true)
 
 func _on_extraction_entered(body: Node3D) -> void:
 	if _game_over or not body.is_in_group("player"):

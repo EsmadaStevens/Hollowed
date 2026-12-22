@@ -9,13 +9,18 @@ enum State { PATROL, CHASE, SEARCH, INVESTIGATE }   # NEW: INVESTIGATE
 @export var wait_time: float = 1.5
 @export var search_time: float = 4.0
 @export var catch_distance: float = 1.2
-
 @export var player: Node3D
 @export var view_distance: float = 8.0
 @export var view_angle: float = 90.0
+@export var name_tag_text: String = ""      # e.g. "DR. VANCE" (leave empty for unnamed infected)
+@export var radio_speaker: String = ""      # e.g. "VANCE": this body "speaks" when that name is on the radio
+@export var name_tag_distance: float = 4.0  # how close Pete must be to read the tag
 
 @onready var alert: Label3D = $Alert
 @onready var agent: NavigationAgent3D = $NavigationAgent3D
+@onready var name_tag: Label3D = $NameTag
+@onready var radio_signal: Label3D = $RadioSignal
+
 
 var state := State.PATROL
 var last_known_position := Vector3.ZERO
@@ -29,6 +34,15 @@ var _stuck_timer := 0.0
 func _ready() -> void:
 	Hive.sighting_reported.connect(_on_hive_sighting)
 	Hive.noise_reported.connect(_on_noise_heard)
+	name_tag.text = name_tag_text
+	name_tag.visible = false
+	radio_signal.visible = false
+	Radio.line_started.connect(_on_radio_line_started)
+	Radio.line_finished.connect(_on_radio_line_finished)
+# A gentle pulse so the signal catches the eye
+	var pulse := create_tween().set_loops()
+	pulse.tween_property(radio_signal, "scale", Vector3.ONE * 1.3, 0.4)
+	pulse.tween_property(radio_signal, "scale", Vector3.ONE, 0.4)
 
 func _physics_process(delta: float) -> void:
 	_report_cooldown -= delta
@@ -61,6 +75,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= 9.8 * delta
 	move_and_slide()
 	_update_alert()
+	_update_name_tag()
 
 # NEW: what to do when ANOTHER infected reports Pete
 func _on_hive_sighting(reported_position: Vector3, reporter: Node) -> void:
@@ -216,4 +231,16 @@ func can_see_player() -> bool:
 	query.exclude = [get_rid()]
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	return hit.is_empty() or hit["collider"] == player
-	print(Hive.awareness)
+
+# The name only shows up close. From a distance he's just another infected.
+func _update_name_tag() -> void:
+	if name_tag_text == "" or player == null:
+		return
+	name_tag.visible = global_position.distance_to(player.global_position) < name_tag_distance
+
+# When "my" voice is on the radio, show the signal over my body
+func _on_radio_line_started(speaker: String, _text: String) -> void:
+	radio_signal.visible = radio_speaker != "" and speaker == radio_speaker
+
+func _on_radio_line_finished() -> void:
+	radio_signal.visible = false
