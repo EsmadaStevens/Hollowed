@@ -22,7 +22,7 @@ The developer is new to Godot and is learning as they build. **Clarity matters m
 
 ## Project structure
 ```
-Scenes/Main.tscn            root scene (has game_manager.gd)
+Scenes/main.tscn            root scene (has game_manager.gd)
 Scenes/Map/                 facility
 Scenes/Player/              Pete
 Scenes/Infected/            infected enemy
