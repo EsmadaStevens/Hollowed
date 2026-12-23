@@ -160,20 +160,26 @@ game_manager = NodePath("..")
 
 [node name="Storage" parent="Zones" unique_id=686623737 instance=ExtResource("12_6iyac")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 9)
+zone_name = "Storage"
 size = Vector3(20, 2, 12)
 
 [node name="Secondary Research" parent="Zones" unique_id=1922656362 instance=ExtResource("12_6iyac")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1, 9)
+zone_name = "Secondary Research"
 
 [node name="Main Corridor" parent="Zones" unique_id=69049154 instance=ExtResource("12_6iyac")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+zone_name = "Main Corridor"
 size = Vector3(30, 2, 6)
 
 [node name="Reactor Chamber" parent="Zones" unique_id=702114842 instance=ExtResource("12_6iyac")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -9)
+zone_name = "Reactor Chamber"
 
 [node name="Extraction Dock" parent="Zones" unique_id=1728062844 instance=ExtResource("12_6iyac")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, -9)
+zone_name = "Extraction Dock"
 
 [node name="Research Lab" parent="Zones" unique_id=2064551863 instance=ExtResource("12_6iyac")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1, -9)
+zone_name = "Research Lab"

@@ -75,4 +75,9 @@ func _end_run(ending: String) -> void:
 		return
 	_game_over = true
 	print("[GAME] Run ended: ", ending)
-	ending_screen.play(ending)
+	var elapsed := countdown_seconds - _seconds_left
+	var score := 0
+	if ending == "extracted":
+		# Design doc formula: 1000 + 20 per second left - 150 per detection
+		score = maxi(1000 + roundi(20.0 * _seconds_left) - 150 * Hive.detections, 0)
+	ending_screen.play(ending, elapsed, score)
