@@ -49,4 +49,5 @@ After an automatic restart, every infected froze.
 
 Junie's summary listed the wrong files (+1 −1); git diff --stat showed the real changes. Lesson: check the diff, not the summary.
 Dragging a script onto a node silently replaced Main's script; found it by searching files for debris.gd.
+Testing found that the leaderboard lost scores between sessions. Checking the save file showed that saving worked but loading discarded entries, which narrowed it to JSON number types. Junie was given a precise bug report and fixed it.
 *TODO*

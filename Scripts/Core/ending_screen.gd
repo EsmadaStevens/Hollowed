@@ -32,16 +32,24 @@ const OUTCOME_NAMES := {
 
 @onready var _dialogue: Label = $Dialogue
 @onready var _prompt: Label = $Prompt
+@onready var _initials_panel: VBoxContainer = $InitialsPanel
+@onready var _initials_input: LineEdit = $InitialsPanel/InitialsInput
+@onready var _leaderboard_panel: VBoxContainer = $LeaderboardPanel
+@onready var _leaderboard_grid: GridContainer = $LeaderboardPanel/LeaderboardGrid
+@onready var _empty_leaderboard: Label = $LeaderboardPanel/EmptyMessage
 
 var _ending := ""
 var _lines: Array = []
 var _elapsed := 0.0
 var _score := 0
 var _skipped := false
-var _stage := 0          # 0 = lines playing, 1 = lines done, 2 = report showing
+var _stage := 0          # 0 = lines, 1 = lines done, 2 = report, 3 = initials, 4 = leaderboard
+var _updating_initials: bool = false
 
 func _ready() -> void:
 	visible = false
+	_initials_input.text_changed.connect(_on_initials_text_changed)
+	_initials_input.text_submitted.connect(_on_initials_submitted)
 
 func play(ending: String, elapsed_seconds: float, score: int) -> void:
 	_ending = ending
@@ -70,8 +78,58 @@ func _show_report() -> void:
 	_prompt.text = "SPACE to try again"
 	_stage = 2
 
+func _show_initials() -> void:
+	_dialogue.hide()
+	_leaderboard_panel.hide()
+	_initials_panel.show()
+	_initials_input.clear()
+	_prompt.text = "ENTER to submit"
+	_stage = 3
+	_initials_input.grab_focus()
+
+func _show_leaderboard(new_entry_rank: int) -> void:
+	_initials_input.release_focus()
+	_dialogue.hide()
+	_initials_panel.hide()
+	_leaderboard_panel.show()
+	_prompt.text = "SPACE to try again"
+	_stage = 4
+	_populate_leaderboard(new_entry_rank)
+
+func _populate_leaderboard(new_entry_rank: int) -> void:
+	for child: Node in _leaderboard_grid.get_children():
+		child.queue_free()
+
+	var entries: Array = Leaderboard.get_entries()
+	_empty_leaderboard.visible = entries.is_empty()
+	if entries.is_empty():
+		return
+
+	var headings: Array[String] = ["RANK", "INITIALS", "SCORE", "TIME", "DETECTIONS"]
+	for heading: String in headings:
+		_add_leaderboard_cell(heading, 22, Color.WHITE)
+
+	for index: int in range(entries.size()):
+		var entry: Dictionary = entries[index]
+		var rank: int = index + 1
+		var row_color: Color = Color(1.0, 0.8, 0.4) if rank == new_entry_rank else Color.WHITE
+		_add_leaderboard_cell("%02d" % rank, 26, row_color)
+		_add_leaderboard_cell(String(entry["initials"]), 26, row_color)
+		_add_leaderboard_cell(str(entry["score"]), 26, row_color)
+		_add_leaderboard_cell("%ds" % int(entry["time"]), 26, row_color)
+		_add_leaderboard_cell(str(entry["detections"]), 26, row_color)
+
+func _add_leaderboard_cell(text: String, font_size: int, color: Color) -> void:
+	var cell: Label = Label.new()
+	cell.text = text
+	cell.custom_minimum_size = Vector2(150, 0)
+	cell.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cell.add_theme_font_size_override("font_size", font_size)
+	cell.add_theme_color_override("font_color", color)
+	_leaderboard_grid.add_child(cell)
+
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible or not event.is_action_pressed("restart"):
+	if not visible or _stage == 3 or not event.is_action_pressed("restart"):
 		return
 	match _stage:
 		0:
@@ -80,8 +138,43 @@ func _unhandled_input(event: InputEvent) -> void:
 		1:
 			_show_report()
 		2:
-			get_tree().paused = false
-			get_tree().reload_current_scene()
+			if _ending == "extracted":
+				if Leaderboard.qualifies(_score):
+					_show_initials()
+				else:
+					_show_leaderboard(0)
+			else:
+				_restart_run()
+		4:
+			_restart_run()
+
+func _restart_run() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+func _on_initials_text_changed(new_text: String) -> void:
+	if _updating_initials:
+		return
+	var sanitized: String = ""
+	for index: int in range(new_text.length()):
+		var character_code: int = new_text.unicode_at(index)
+		if character_code >= 97 and character_code <= 122:
+			character_code -= 32
+		if character_code >= 65 and character_code <= 90 and sanitized.length() < 3:
+			sanitized += String.chr(character_code)
+	if sanitized != new_text:
+		_updating_initials = true
+		_initials_input.text = sanitized
+		_initials_input.caret_column = sanitized.length()
+		_updating_initials = false
+
+func _on_initials_submitted(_submitted_text: String) -> void:
+	var initials: String = _initials_input.text
+	if initials.is_empty():
+		return
+	var rank: int = Leaderboard.add_entry(initials, _score, roundi(_elapsed), Hive.detections)
+	if rank > 0:
+		_show_leaderboard(rank)
 
 # ---------- THE REPORT: built only from what the Hive actually recorded ----------
 func _build_report() -> String:

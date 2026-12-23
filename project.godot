@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Hive="*uid://cgc5lptx40afw"
 Radio="*uid://d27134v3xe574"
+Leaderboard="*res://Scripts/Core/leaderboard.gd"
 
 [display]
 
