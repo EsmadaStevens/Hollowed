@@ -54,6 +54,8 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if can_see_player():
+		if state != State.CHASE:
+			Hive.record_detection(str(name))     # a NEW sighting, not one it's already chasing
 		last_known_position = player.global_position
 		state = State.CHASE
 		# NEW: tell the Hive, at most once a second

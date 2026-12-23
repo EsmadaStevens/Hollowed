@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/UI/hud.tscn" id="5_hud"]
 [ext_resource type="PackedScene" uid="uid://f1kh2feh7ht2" path="res://Scenes/UI/ending_screen.tscn" id="9_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://be0ponp75nwsh" path="res://Scenes/UI/radio_subtitles.tscn" id="10_hptm8"]
+[ext_resource type="PackedScene" uid="uid://edloen2jhhyn" path="res://Scenes/Map/zone.tscn" id="12_6iyac"]
 
 [sub_resource type="GDScript" id="GDScript_d1ilt"]
 script/source = "extends Area3D
@@ -44,7 +45,6 @@ archive_scene = ExtResource("2_6bp64")
 archive_spawns = [NodePath("ArchiveSpawns/Storage"), NodePath("ArchiveSpawns/Reactor"), NodePath("ArchiveSpawns/Secondary")]
 extraction = NodePath("Extraction")
 ending_screen = NodePath("EndingScreen")
-countdown_seconds = null
 
 [node name="JammedTrigger" parent="." unique_id=1755483431 instance=ExtResource("3_d1ilt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -9)
@@ -155,3 +155,25 @@ game_manager = NodePath("..")
 [node name="EndingScreen" parent="." unique_id=1960368967 instance=ExtResource("9_ynf5e")]
 
 [node name="RadioSubtitles" parent="." unique_id=486444082 instance=ExtResource("10_hptm8")]
+
+[node name="Zones" type="Node3D" parent="." unique_id=1639352994]
+
+[node name="Storage" parent="Zones" unique_id=686623737 instance=ExtResource("12_6iyac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 9)
+size = Vector3(20, 2, 12)
+
+[node name="Secondary Research" parent="Zones" unique_id=1922656362 instance=ExtResource("12_6iyac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1, 9)
+
+[node name="Main Corridor" parent="Zones" unique_id=69049154 instance=ExtResource("12_6iyac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+size = Vector3(30, 2, 6)
+
+[node name="Reactor Chamber" parent="Zones" unique_id=702114842 instance=ExtResource("12_6iyac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -9)
+
+[node name="Extraction Dock" parent="Zones" unique_id=1728062844 instance=ExtResource("12_6iyac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, -9)
+
+[node name="Research Lab" parent="Zones" unique_id=2064551863 instance=ExtResource("12_6iyac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1, -9)

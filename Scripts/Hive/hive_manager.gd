@@ -12,6 +12,7 @@ func report_sighting(position: Vector3, reporter: Node) -> void:
 	reports_sent += 1
 	print("[HIVE] ", reporter.name, " reported Pete at ", position.round())
 	sighting_reported.emit(position, reporter)
+	log_event("transmission", {"from": reporter.name})
 
 signal noise_reported(position: Vector3, loudness: float)
 
@@ -24,6 +25,7 @@ func report_noise(position: Vector3, loudness: float) -> void:
 	print("[HIVE] Noise at ", position.round(), " (carries ", loudness, " m)")
 	_show_ripple(position, loudness)
 	noise_reported.emit(position, loudness)
+	log_event("noise", {"range": loudness})
 
 # A ring that spreads out exactly as far as the sound carries, so players can SEE the danger
 func _show_ripple(position: Vector3, loudness: float) -> void:
@@ -59,6 +61,7 @@ func _process(delta: float) -> void:
 func add_awareness(amount: float) -> void:
 	awareness = clampf(awareness + amount, 0.0, 100.0)
 	awareness_changed.emit(awareness)
+	peak_awareness = maxf(peak_awareness, awareness)
 
 # How much faster the infected move (1.0 = normal, 1.35 = at full awareness)
 func get_speed_multiplier() -> float:
@@ -74,3 +77,33 @@ func reset() -> void:
 	reports_sent = 0
 	noises_made = 0
 	awareness_changed.emit(awareness)
+	events.clear()
+	detections = 0
+	peak_awareness = 0.0
+	zones_visited.clear()
+	current_zone = ""
+	_run_start_msec = Time.get_ticks_msec()
+
+# ---------- THE HIVE'S RECORD OF THIS RUN ----------
+var events: Array = []                    # everything noticed, in order
+var detections := 0                       # times an infected first spotted Pete
+var peak_awareness := 0.0
+var zones_visited: Array[String] = []     # Pete's route, room by room
+var current_zone := ""
+var _run_start_msec := 0
+
+func log_event(type: String, details: Dictionary = {}) -> void:
+	var entry := {"type": type, "time": snappedf((Time.get_ticks_msec() - _run_start_msec) / 1000.0, 0.1)}
+	entry.merge(details)
+	events.append(entry)
+
+func record_zone(zone_name: String) -> void:
+	current_zone = zone_name
+	if zones_visited.is_empty() or zones_visited[-1] != zone_name:
+		zones_visited.append(zone_name)
+		log_event("zone", {"name": zone_name})
+
+func record_detection(by: String) -> void:
+	detections += 1
+	log_event("detected", {"by": by, "zone": current_zone})
+	print("[HIVE] ", by, " detected Pete in ", current_zone)

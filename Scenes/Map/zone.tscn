@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://edloen2jhhyn"]
+
+[ext_resource type="Script" uid="uid://jknkbhdrbr7e" path="res://Scripts/World/zone.gd" id="1_2cql5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n2vyw"]
+
+[node name="Zone" type="Area3D" unique_id=686623737]
+script = ExtResource("1_2cql5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1747611896]
+shape = SubResource("BoxShape3D_n2vyw")
