@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://de285d4ks42s6"]
 
 [ext_resource type="Script" uid="uid://cmvop7n82ylj" path="res://Scripts/Player/pete.gd" id="1_rcmi5"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/pete_model.tscn" id="2_s2viy"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_p5jkg"]
 
@@ -11,6 +12,7 @@ script = ExtResource("1_rcmi5")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=362579512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
 cast_shadow = 0
 mesh = SubResource("CapsuleMesh_p5jkg")
 
@@ -24,3 +26,7 @@ light_color = Color(0.9999973, 0.99929994, 0.6789983, 1)
 light_energy = 1.5
 shadow_enabled = true
 omni_range = 7.0
+
+[node name="PeteModel" parent="." unique_id=445270751 instance=ExtResource("2_s2viy")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
+outline_width = 0.01

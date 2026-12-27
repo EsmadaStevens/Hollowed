@@ -17,6 +17,7 @@ func _ready() -> void:
 	Hive.reset()
 	Radio.reset()
 	Radio.play("opening")
+	Sfx.start_alarm()
 	add_to_group("game_manager")                # lets the infected find us (see infected.gd)
 	_seconds_left = countdown_seconds
 	time_changed.emit(_seconds_left)

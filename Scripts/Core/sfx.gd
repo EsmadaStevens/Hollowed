@@ -13,15 +13,19 @@ const FOOTSTEPS: Array[AudioStream] = [
 	preload("res://Assets/Audio/footstep_1.wav"),
 	preload("res://Assets/Audio/footstep_2.wav"),
 	preload("res://Assets/Audio/footstep_3.wav"),
-]
+	]
 
 # Volumes in decibels: 0 = full, -6 = about half, lower = quieter
 @export var ambience_db: float = -8.0
 @export var alarm_db: float = -16.0
+@export var alarm_interval: float = 30.0     # seconds from one alarm to the next
+
+var _alarm_player: AudioStreamPlayer
+var _alarm_timer: Timer
 
 func _ready() -> void:
 	_play_loop(AMBIENCE, ambience_db)
-	_play_loop(ALARM, alarm_db)
+	_setup_alarm()
 	Radio.line_started.connect(_on_radio_line_started)
 	Hive.noise_reported.connect(_on_noise_reported)
 	Hive.sighting_reported.connect(_on_sighting_reported)
@@ -34,6 +38,21 @@ func _play_loop(stream: AudioStreamOggVorbis, volume_db: float) -> void:
 	player.volume_db = volume_db
 	add_child(player)
 	player.play()
+
+# The alarm rings once, then stays silent until the timer runs out again
+func _setup_alarm() -> void:
+	_alarm_player = AudioStreamPlayer.new()
+	_alarm_player.stream = ALARM
+	_alarm_player.volume_db = alarm_db
+	add_child(_alarm_player)
+	_alarm_timer = Timer.new()
+	add_child(_alarm_timer)
+	_alarm_timer.timeout.connect(_alarm_player.play)
+
+# Called at the start of every run, so the alarm always lines up with the countdown
+func start_alarm() -> void:
+	_alarm_player.play()
+	_alarm_timer.start(alarm_interval)
 
 # Play a sound once, then clean up after itself.
 # pitch_variation makes repeated sounds slightly different each time.
