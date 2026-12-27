@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://f1kh2feh7ht2" path="res://Scenes/UI/ending_screen.tscn" id="9_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://be0ponp75nwsh" path="res://Scenes/UI/radio_subtitles.tscn" id="10_hptm8"]
 [ext_resource type="PackedScene" uid="uid://edloen2jhhyn" path="res://Scenes/Map/zone.tscn" id="12_6iyac"]
+[ext_resource type="PackedScene" uid="uid://cir7sbced3i2t" path="res://Scenes/Map/emergency_light.tscn" id="13_fdnlq"]
 
 [sub_resource type="GDScript" id="GDScript_d1ilt"]
 script/source = "extends Area3D
@@ -19,8 +20,11 @@ script/source = "extends Area3D
 
 [sub_resource type="Environment" id="Environment_j64g3"]
 background_mode = 1
-background_color = Color(0.12156863, 0.18039216, 0.23921569, 1)
-ambient_light_color = Color(0.21960784, 0.23137255, 0.24313726, 1)
+background_color = Color(0.019607844, 0.02745098, 0.039215688, 1)
+ambient_light_color = Color(0.07791693, 0.14208224, 0.20753917, 1)
+ambient_light_energy = 0.15
+tonemap_mode = 2
+glow_enabled = true
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_jjvhh"]
 vertices = PackedVector3Array(-10.25, 0.5, -3, -9.5, 0.5, -3, -9.25, 0.5, -3.75, -10.5, 0.5, -3.75, -5.75, 0.5, -8.25, -5.75, 0.5, -9.5, -4.75, 0.5, -8.5, -4.75, 0.5, -9.25, -5.75, 0.5, -14, -14, 0.5, -14, -14, 0.5, -3.75, -5.75, 0.5, -3.75, -4, 0.5, -8.25, 4.25, 0.5, -8.25, 4.25, 0.5, -9.5, -4, 0.5, -9.75, 5.25, 0.5, -8.5, 5.25, 0.5, -9.25, -4, 0.5, -3.75, 4.25, 0.5, -3.75, 4.25, 0.5, -14, -4, 0.5, -14, 6, 0.5, -8.25, 9.5, 0.5, -3.75, 9.75, 0.5, -3, 10.5, 0.5, -3, 10.75, 0.5, -3.75, 14.25, 0.5, -14, 6, 0.5, -14, 6, 0.5, -9.75, 14.25, 0.5, -3.75, 6, 0.5, -3.75, -10.25, 0.5, 3.25, -9.5, 0.5, 3.25, -9.25, 0.5, 2.25, -10.5, 0.5, 2.25, 14.25, 0.5, 2.25, 14.25, 0.5, -2, 10.75, 0.5, -2, 4.5, 0.5, 2.25, 4.75, 0.5, 3.25, 5.5, 0.5, 3.25, 5.75, 0.5, 2.25, 9.25, 0.5, -2, -9.25, 0.5, -2, -10.75, 0.5, -2, -14, 0.5, -2, -14, 0.5, 2.25, -9.25, 0.5, 4, -10.75, 0.5, 4, -14, 0.5, 14.25, -5.75, 0.5, 14.25, -14, 0.5, 4, -5.75, 0.5, 4, 5.75, 0.5, 4, 4.25, 0.5, 4, -4, 0.5, 14.25, 14.25, 0.5, 14.25, -4, 0.5, 4, 14.25, 0.5, 4)
@@ -58,6 +62,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 1)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1800490024]
 transform = Transform3D(0.8660254, -0.38302222, 0.32139382, 0, 0.64278764, 0.76604444, -0.5, -0.66341394, 0.5566704, 0, -0.5, 0)
+light_color = Color(0.81465423, 0.87133497, 0.9999977, 1)
+light_energy = 0.15
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2057946459]
@@ -183,3 +189,28 @@ zone_name = "Extraction Dock"
 [node name="Research Lab" parent="Zones" unique_id=2064551863 instance=ExtResource("12_6iyac")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1, -9)
 zone_name = "Research Lab"
+
+[node name="EmergencyLights" type="Node3D" parent="." unique_id=1962856772]
+
+[node name="LabLight" parent="EmergencyLights" unique_id=269695557 instance=ExtResource("13_fdnlq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2.5, -9)
+
+[node name="ReactorLight" parent="EmergencyLights" unique_id=1147553571 instance=ExtResource("13_fdnlq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -9)
+light_color = Color(0.96862745, 0.3764706, 0.05490196, 1)
+pulse_speed = 3.0
+
+[node name="DockLight" parent="EmergencyLights" unique_id=619518130 instance=ExtResource("13_fdnlq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.5, -9)
+
+[node name="CorridorWest" parent="EmergencyLights" unique_id=1687158470 instance=ExtResource("13_fdnlq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2.5, 0)
+
+[node name="CorridorEast" parent="EmergencyLights" unique_id=1312048456 instance=ExtResource("13_fdnlq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.5, 0)
+
+[node name="SecondaryLight" parent="EmergencyLights" unique_id=1884736279 instance=ExtResource("13_fdnlq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2.5, 9)
+
+[node name="StorageLight" parent="EmergencyLights" unique_id=1734160871 instance=ExtResource("13_fdnlq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.5, 9)

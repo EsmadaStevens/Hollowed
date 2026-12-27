@@ -11,8 +11,16 @@ script = ExtResource("1_rcmi5")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=362579512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+cast_shadow = 0
 mesh = SubResource("CapsuleMesh_p5jkg")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2119436393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_rcmi5")
+
+[node name="PeteLight" type="OmniLight3D" parent="." unique_id=1203842050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 2.4, 0.6)
+light_color = Color(0.9999973, 0.99929994, 0.6789983, 1)
+light_energy = 1.5
+shadow_enabled = true
+omni_range = 7.0

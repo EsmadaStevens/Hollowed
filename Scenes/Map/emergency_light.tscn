@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cir7sbced3i2t"]
+
+[ext_resource type="Script" uid="uid://cd5h1loamw2hm" path="res://Scripts/World/emergency_light.gd" id="1_4vusw"]
+
+[node name="EmergencyLight" type="OmniLight3D" unique_id=269695557]
+light_color = Color(0.4029462, 0.06489409, 0, 1)
+light_energy = 0.8
+shadow_enabled = true
+omni_range = 8.0
+script = ExtResource("1_4vusw")
