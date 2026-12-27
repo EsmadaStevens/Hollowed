@@ -55,6 +55,7 @@ func _on_archive_collected() -> void:
 	objective_changed.emit("Reach extraction at the Dock")
 	print("[GAME] Pete has the archive. Get to extraction!")
 	Radio.play("archive_found", true)
+	Sfx.play(Sfx.ARCHIVE_PICKUP, -4.0)
 
 func _on_extraction_entered(body: Node3D) -> void:
 	if _game_over or not body.is_in_group("player"):
