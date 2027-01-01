@@ -1,53 +1,64 @@
-# AI-Powered Workflow: Building Hollowed
+# How I built Hollowed with JetBrains tools and AI
 
-*Working notes for the Best AI-Powered Workflow Story bonus. To be polished before submission.*
+*Entry for Best AI-Powered Workflow Story. Working draft: lines marked TODO still need finishing.*
 
-## Starting point
+I came to this hackathon from cybersecurity. I had never used Godot, written GDScript or made a 3D game. A few weeks later I had a playable stealth-horror game with enemies that share what they know.
 
-I came to this hackathon from cybersecurity, with no experience of Godot, 3D or GDScript. The goal was to build a working stealth game, and to **understand every line** of it rather than paste code I couldn't explain.
+The most useful thing I learned wasn't how to get AI to write code. It was **how to check its work.**
 
-## Tools and what each one did
+## Who did what
 
-| Tool | What it did |
+| Tool | Role |
 |---|---|
-| **JetBrains Rider** | Where all GDScript was written and edited, alongside the Godot editor. Rider's `.idea` project folder is committed as evidence. *(TODO: connecting Rider to Godot's GDScript language server didn't work at first, so Godot classes showed as "unrecognised". Note here whether this gets fixed.)* |
-| **Junie** | *TODO: planned as a code reviewer for the finished project. Record what it found and what was changed as a result.* |
-| **JetBrains Air** | *TODO: describe once used.* |
-| **AI assistant (Claude)** | Step-by-step tutor: explained each Godot concept before we built it, wrote first drafts of scripts that I typed, read and tested, and helped diagnose bugs from my screenshots of errors and debug output. |
+| **Junie** | Built whole features from written specs: the countdown and HUD, the Hive awareness meter, the leaderboard. |
+| **JetBrains Rider** | Where I edited scripts, ran Junie, searched the project and reviewed every diff. |
+| **Claude** | Tutor and pair programmer: explained Godot, drafted the core scripts and the Junie specs, helped me debug, and generated the sound effects and Pete's walk and idle animations. |
+| **Me** | The game's idea, story, characters and level tuning, every playtest, and the decision on what went in. |
 
-## Milestones so far
+Character art was generated with Google Nano Banana 3 and turned into 3D with Meshy. See [CREDITS.md](CREDITS.md).
 
-1. **Greybox facility**: five rooms and a corridor built from simple shapes, seen through an isometric camera.
-2. **Pete**: movement rotated 45° to match the isometric view, plus sprinting and a smooth follow camera.
-3. **First infected**: patrol route, 90° vision cone with line-of-sight raycasts, chase and search.
-4. **The Hive**: a global Hive Manager. One infected reports Pete's last known position; the others receive it and investigate. **This was the core technical proof of the whole design.**
-5. **Visible Hive communication**: a crimson pulse travels from the reporter to each receiver before they react, so players can *see* the Hive talk.
-6. **Browser build**: switched to the Compatibility renderer and confirmed the game runs in a web browser.
+## How I worked with Junie
 
-## Debugging stories
+1. **Rules first.** [`.junie/guidelines.md`](.junie/guidelines.md) sets the engine version, code style and limits, such as "don't touch the Hive scripts" and "no third-party assets".
+2. **One task, one file.** Each job is a spec in [`.junie/tasks/`](.junie/tasks): the context, what to build, which files may change, and a "Done when" checklist.
+3. **One-line prompt:** `Do the task described in .junie/tasks/01_countdown_hud.md`
+4. **Check the diff, then play the game.** Junie couldn't run Godot in my setup, so testing was always my job.
+5. **One commit per task,** labelled `Junie: ...`, so the history shows what it built.
 
-### 1. The invisible space
-The game logged 32,000 errors and Pete couldn't move backwards. The Debugger read: *The InputMap action "move_back" doesn't exist. Did you mean "move_back "?* A trailing space in an input action name. **Lesson:** read the error message before changing code.
+The specs were worth the effort. In all three features, Junie changed only the files it was allowed to.
 
-### 2. Edit the original, not the copy
-The second infected crashed with a "null instance" error. The vision marker and pathfinding node had been added to the *first infected's copy* in the main scene, not to the original `infected.tscn`, so new copies didn't get them. **Lesson:** in Godot, edit the original scene to change every copy.
+## Real moments
 
-### 3. The navigation bug: guess, measure, fix
-After an automatic restart, every infected froze.
-- **First guess:** the navigation map wasn't loaded yet. We added a delay, and it made things worse: now they froze on a fresh start too.
-- **Measure instead of guessing:** we added a debug print showing map status, path length, the "finished" flag and the distance to target. The output showed the map was ready and a path existed, but the **distance never changed**.
-- **Real cause:** the code requested a new path every frame, and every new path started at the infected's own feet. The engine's check for skipping that first point includes height, so "next step = where I'm standing" meant zero movement.
-- **Fix:** choose the first path point that is actually somewhere else (ignoring height), and decide "arrived" by flat distance only.
+### The prompt that didn't work, and the one that did
+My first try was pasting the whole countdown spec into Junie's terminal. Every line was sent as a separate message. Saving the spec as a file and sending one line pointing to it fixed that, and the specs became part of the repo. Junie then finished the countdown and HUD in **2 minutes 9 seconds**.
 
+### The summary that was wrong
+Junie's report on that task listed two files with one changed line each. `git diff --stat` showed 49 changed lines in one file and 30 in another, plus a new scene and script. The work was good, but the summary wasn't.
+**Lesson:** review the diff, not the description of the diff.
+
+### The leaderboard that forgot everyone
+The leaderboard worked on the first run. I escaped as EZ, restarted, escaped as RZ, and EZ was gone.
+
+I opened the save file and found only RZ. So scores were being saved, then thrown away on loading, and the next save wrote over them. The likely cause was that Godot reads every number in a JSON file back as a decimal, so a check for whole numbers would reject every saved score.
+
+I gave Junie a bug report with the steps, the evidence and the likely cause. It fixed the loading and added warnings, so rejected scores can't disappear silently again. I tested it across restarts with new entries, and every score stayed.
+**Lesson:** a precise bug report gets a precise fix.
+
+### Search beats staring
+The whole game stopped working after I dragged a script into my scene. Nothing in Godot's scene tree looked wrong. Rider's **Find in Files** showed that my main scene was pointing at `debris.gd`. I had replaced the game manager's script by accident.
+
+### Guess, measure, fix
+After a restart, every enemy froze. The first theory was that the navigation map loaded too late. The fix for that made it worse. So we printed the numbers instead: the map was ready and a path existed, but the distance to the target never changed. The code was asking for a new path every frame, and every new path began at the enemy's own feet.
 **Lesson:** when a fix makes things worse, stop guessing and measure.
 
+### Code I replaced, and why
+Junie's countdown used two flags to stop an ending from happening twice. That was a careful touch I hadn't asked for. When I added a third ending, two flags would have become three, so they were replaced with one flag and one function that every ending goes through.
+
+### The bug Junie caught
+*TODO: fill in after the final Junie code review. What it found, what I changed, and what I turned down.*
+
 ## What I'd tell other builders
+*TODO, in my own words.*
 
-*TODO*
-
-## What I learned
-
-Junie's summary listed the wrong files (+1 −1); git diff --stat showed the real changes. Lesson: check the diff, not the summary.
-Dragging a script onto a node silently replaced Main's script; found it by searching files for debris.gd.
-Testing found that the leaderboard lost scores between sessions. Checking the save file showed that saving worked but loading discarded entries, which narrowed it to JSON number types. Junie was given a precise bug report and fixed it.
-*TODO*
+## What I couldn't have done before
+*TODO, in my own words.*

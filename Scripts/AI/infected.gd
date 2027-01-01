@@ -15,6 +15,7 @@ enum State { PATROL, CHASE, SEARCH, INVESTIGATE }   # NEW: INVESTIGATE
 @export var name_tag_text: String = ""      # e.g. "DR. VANCE" (leave empty for unnamed infected)
 @export var radio_speaker: String = ""      # e.g. "VANCE": this body "speaks" when that name is on the radio
 @export var name_tag_distance: float = 4.0  # how close Pete must be to read the tag
+@export var model_scene: PackedScene = preload("res://Scenes/Infected/infected_model.tscn")
 
 @onready var alert: Label3D = $Alert
 @onready var agent: NavigationAgent3D = $NavigationAgent3D
@@ -32,6 +33,7 @@ var _report_cooldown := 0.0                           # NEW: don't spam the Hive
 var _stuck_timer := 0.0
 
 func _ready() -> void:
+	add_child(model_scene.instantiate())
 	Hive.sighting_reported.connect(_on_hive_sighting)
 	Hive.noise_reported.connect(_on_noise_heard)
 	name_tag.text = name_tag_text

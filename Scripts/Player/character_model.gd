@@ -9,6 +9,13 @@ extends Node3D
 @export var casts_shadow: bool = false        # off for Pete, because his own light would make a dark disc
 @export var outline_width: float = 0.018      # 0 = no outline
 @export var outline_color: Color = Color(0.03, 0.02, 0.03)
+@export var faces_movement: bool = true       # off for the infected: their own script already turns them
+
+@export_group("Hollowed")
+@export var hollowed: bool = false            # remembers being human, but gets it slightly wrong
+@export var hunch_degrees: float = 16.0       # how far the back bends forward
+@export var head_tilt_degrees: float = 48.0   # further than a neck should go
+@export var seconds_between_tilts: float = 5.0
 
 # How fast each animation's feet move at normal speed, in metres per second.
 # We speed the animation up or down so the feet roughly match the ground.
@@ -18,7 +25,18 @@ const RUN_FEET_SPEED := 4.2
 @onready var _body: CharacterBody3D = get_parent() as CharacterBody3D
 @onready var _anim: AnimationPlayer = find_child("AnimationPlayer", true, false) as AnimationPlayer
 
+var _skeleton: Skeleton3D
+var _tilt := 0.0                # where the head is now
+var _tilt_target := 0.0         # where it wants to be
+var _tilt_timer := 0.0
+
 func _ready() -> void:
+	# Run after the AnimationPlayer, so our changes land on top of the animation
+	process_priority = 10
+	_skeleton = find_child("Skeleton3D", true, false) as Skeleton3D
+	_tilt_timer = randf_range(1.0, seconds_between_tilts)
+	if not faces_movement:
+		rotation.y = PI         # the model faces +Z, but Godot bodies look towards -Z
 	for clip: String in ["idle", "walk", "run"]:
 		_anim.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	_anim.play("idle")
@@ -28,6 +46,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _body == null:
 		return
+	if hollowed:
+		_act_hollowed(delta)
 	var move := Vector3(_body.velocity.x, 0.0, _body.velocity.z)
 	var speed := move.length()
 
@@ -36,8 +56,9 @@ func _process(delta: float) -> void:
 		return
 
 	# Turn smoothly towards the direction of travel
-	var target_angle := atan2(move.x, move.z)
-	global_rotation.y = lerp_angle(global_rotation.y, target_angle, minf(turn_speed * delta, 1.0))
+	if faces_movement:
+		var target_angle := atan2(move.x, move.z)
+		global_rotation.y = lerp_angle(global_rotation.y, target_angle, minf(turn_speed * delta, 1.0))
 
 	if speed > run_above_speed:
 		_play("run", clampf(speed / RUN_FEET_SPEED, 0.8, 1.7))
@@ -48,6 +69,30 @@ func _play(clip: String, speed: float) -> void:
 	_anim.speed_scale = speed
 	if _anim.current_animation != clip:
 		_anim.play(clip, 0.15)          # 0.15 s blend, so movements never snap
+
+# A hunched back, and a head that sometimes snaps to one side and stays there
+func _act_hollowed(delta: float) -> void:
+	_tilt_timer -= delta
+	if _tilt_timer <= 0.0:
+		if _tilt_target == 0.0:
+			_tilt_target = head_tilt_degrees * (1.0 if randf() < 0.5 else -1.0)
+			_tilt_timer = randf_range(0.8, 1.8)
+		else:
+			_tilt_target = 0.0
+			_tilt_timer = randf_range(0.6, 1.4) * seconds_between_tilts
+	# Snaps over fast, drifts back slowly. People don't move like that.
+	var pace := 420.0 if _tilt_target != 0.0 else 60.0
+	_tilt = move_toward(_tilt, _tilt_target, pace * delta)
+	_bend_bone("Chest", Vector3.RIGHT, hunch_degrees)
+	_bend_bone("Head", Vector3.BACK, _tilt)
+
+# Rotates one bone on top of whatever the animation is doing
+func _bend_bone(bone_name: String, axis: Vector3, degrees: float) -> void:
+	var bone := _skeleton.find_bone(bone_name)
+	if bone < 0:
+		return
+	var pose := _skeleton.get_bone_pose_rotation(bone)
+	_skeleton.set_bone_pose_rotation(bone, pose * Quaternion(axis, deg_to_rad(degrees)))
 
 # Adds the dark comic-style outline: a slightly bigger copy, drawn inside out
 func _prepare_mesh(mesh: MeshInstance3D) -> void:
