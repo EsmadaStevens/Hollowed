@@ -1,33 +1,33 @@
 # Credits
 
-Third-party assets used in *Hollowed: Last Transmission*. Every asset in this repository that wasn't made for this project must be listed here, with its source and license.
+Every asset in this repository that wasn't made by hand for this project is listed here, with its source and license.
 
-## 3D models and animations
+## Characters
 
-| Asset | Creator / source | License | Link | Used for |
-|---|---|---|---|---|
-| | | | | |
+Character designs by **Esmada Zimba**. Concept images were generated with Google Nano Banana 3 and used as the reference for the 3D models.
+
+| Asset | How it was made | License |
+|---|---|---|
+| Pete (`pete.glb`) | Model, texture, skeleton and run animation created with [Meshy](https://www.meshy.ai). Simplified, with walk and idle animations added, using Claude. | CC BY 4.0 |
+| Infected (`infected.glb`, `infected_afro.glb`) | Adapted from the Pete model: recoloured and reshaped using Claude. | CC BY 4.0 |
+
+Model created with Meshy – CC BY 4.0 License: https://creativecommons.org/licenses/by/4.0/
 
 ## Audio
 
-| Asset | Creator / source | License | Link | Used for |
-|---|---|---|---|---|
-| | | | | |
+| Asset | How it was made | License |
+|---|---|---|
+| All files in `Assets/Audio/` | Original sounds, generated with code using Claude. No samples were used. | MIT (part of this project) |
 
 ## Fonts and UI
 
-| Asset | Creator / source | License | Link | Used for |
-|---|---|---|---|---|
-| | | | | |
+Godot's built-in default font. No third-party UI assets.
 
 ## Tools
 
-- [Godot Engine](https://godotengine.org): MIT License
-- [JetBrains Rider](https://www.jetbrains.com/rider/): development environment
+- [Godot Engine](https://godotengine.org) 4.8: MIT License
+- [JetBrains Rider](https://www.jetbrains.com/rider/) and Junie: development environment and coding agent
 
----
+## Note on licensing
 
-**License notes**
-- **CC0**: public domain, no attribution required (credited here anyway).
-- **CC BY 4.0**: attribution required. Keep the credit line the author asks for.
-- Assets that don't allow redistribution as raw files must not be committed to this public repository.
+The MIT License in this repository covers the code and the audio. The character models are licensed separately, as shown above.

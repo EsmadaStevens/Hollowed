@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bowte3pvhrrcb" path="res://Scenes/Infected/infected.tscn" id="4_kry3j"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/hud.tscn" id="5_hud"]
 [ext_resource type="PackedScene" path="res://Scenes/Infected/infected_afro_model.tscn" id="8_jkdf5"]
+[ext_resource type="PackedScene" path="res://Scenes/Infected/vance_model.tscn" id="8_wsu2k"]
 [ext_resource type="PackedScene" uid="uid://f1kh2feh7ht2" path="res://Scenes/UI/ending_screen.tscn" id="9_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://be0ponp75nwsh" path="res://Scenes/UI/radio_subtitles.tscn" id="10_hptm8"]
 [ext_resource type="PackedScene" uid="uid://edloen2jhhyn" path="res://Scenes/Map/zone.tscn" id="12_6iyac"]
@@ -86,13 +87,13 @@ patrol_points = [NodePath("../InfectedCRoute/Point1"), NodePath("../InfectedCRou
 player = NodePath("../Pete")
 name_tag_text = "DR. VANCE"
 radio_speaker = "VANCE"
+model_scene = ExtResource("8_wsu2k")
 
 [node name="InfectedB" parent="." unique_id=85222679 node_paths=PackedStringArray("patrol_points", "player") instance=ExtResource("4_kry3j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 0.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 6)
 patrol_points = [NodePath("../InfectedBRoute/Point1"), NodePath("../InfectedBRoute/Point2")]
 player = NodePath("../Pete")
-
-[node name="InfectedAfroModel" parent="InfectedB" unique_id=2139124284 instance=ExtResource("8_jkdf5")]
+model_scene = ExtResource("8_jkdf5")
 
 [node name="InfectedA" parent="." unique_id=446509674 node_paths=PackedStringArray("patrol_points", "player") instance=ExtResource("4_kry3j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9)

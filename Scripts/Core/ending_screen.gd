@@ -86,6 +86,9 @@ func play(ending: String, elapsed_seconds: float, score: int) -> void:
 			return
 		_dialogue.text += line + "\n\n"
 		await get_tree().create_timer(seconds_per_line).timeout
+		await get_tree().create_timer(seconds_per_line).timeout
+		if _skipped:
+			return	
 	_finish()
 
 func _finish() -> void:
