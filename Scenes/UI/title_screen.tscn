@@ -1,11 +1,11 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bttkua5iffvqr"]
 
-[ext_resource type="Script" path="res://Scripts/Core/title_screen.gd" id="1_title"]
+[ext_resource type="Script" uid="uid://vh8r8y2dagmc" path="res://Scripts/Core/title_screen.gd" id="1_title"]
 
-[node name="TitleScreen" type="CanvasLayer"]
+[node name="TitleScreen" type="CanvasLayer" unique_id=923376608]
 script = ExtResource("1_title")
 
-[node name="BlackBackground" type="ColorRect" parent="."]
+[node name="BlackBackground" type="ColorRect" parent="." unique_id=1376138727]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -14,7 +14,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=2024316754]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -22,7 +22,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Content" type="VBoxContainer" parent="."]
+[node name="Content" type="VBoxContainer" parent="." unique_id=1384185331]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -37,34 +37,39 @@ grow_vertical = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="Title" type="Label" parent="Content"]
+[node name="Title" type="Label" parent="Content" unique_id=998307410]
+layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 88
 text = "HOLLOWED"
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="Content"]
+[node name="Subtitle" type="Label" parent="Content" unique_id=1699106855]
+layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 34
 text = "LAST TRANSMISSION"
 horizontal_alignment = 1
 
-[node name="Story" type="Label" parent="Content"]
+[node name="Story" type="Label" parent="Content" unique_id=2107580176]
+layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 26
 text = "Find the archive. Reach the Dock. Don't let them learn where you are."
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Controls" type="Label" parent="Content"]
+[node name="Controls" type="Label" parent="Content" unique_id=1385899630]
+layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 22
-text = "WASD / left stick: move     SHIFT / A: sprint (they can hear you)"
+text = "Move: WASD or left stick     Sprint: SHIFT or gamepad A (they can hear you)"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="BeginPrompt" type="Label" parent="Content"]
+[node name="BeginPrompt" type="Label" parent="Content" unique_id=1929858361]
+layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 28
-text = "PRESS SPACE OR A TO BEGIN"
+text = "PRESS SPACE OR GAMEPAD A TO BEGIN"
 horizontal_alignment = 1
