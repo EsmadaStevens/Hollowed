@@ -1,6 +1,29 @@
 [gd_scene format=3 uid="uid://bttkua5iffvqr"]
 
 [ext_resource type="Script" uid="uid://vh8r8y2dagmc" path="res://Scripts/Core/title_screen.gd" id="1_title"]
+[ext_resource type="Texture2D" path="res://Assets/Title/title_art.jpg" id="2_art"]
+
+[sub_resource type="Gradient" id="Grad_bottom"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.01, 0.015, 0.025, 0.8, 0.01, 0.015, 0.025, 0.95)
+
+[sub_resource type="GradientTexture2D" id="GradTex_bottom"]
+gradient = SubResource("Grad_bottom")
+width = 8
+height = 128
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Grad_mid"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.01, 0.015, 0.025, 0.72, 0.01, 0.015, 0.025, 0.45, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradTex_mid"]
+gradient = SubResource("Grad_mid")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [node name="TitleScreen" type="CanvasLayer" unique_id=923376608]
 script = ExtResource("1_title")
@@ -21,40 +44,72 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("2_art")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="Content" type="VBoxContainer" parent="." unique_id=1384185331]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
+[node name="TitleShade" type="TextureRect" parent="."]
+anchor_left = 0.33
+anchor_top = 0.02
+anchor_right = 0.83
+anchor_bottom = 0.62
+mouse_filter = 2
+texture = SubResource("GradTex_mid")
+expand_mode = 1
+
+[node name="BottomShade" type="TextureRect" parent="."]
+anchor_top = 0.68
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("GradTex_bottom")
+expand_mode = 1
+
+[node name="TitleBlock" type="VBoxContainer" parent="."]
+anchor_left = 0.4
+anchor_top = 0.12
+anchor_right = 0.76
 anchor_bottom = 0.5
-offset_left = -540.0
-offset_top = -235.0
-offset_right = 540.0
-offset_bottom = 235.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 0
 alignment = 1
 
-[node name="Title" type="Label" parent="Content" unique_id=998307410]
+[node name="Content" type="VBoxContainer" parent="." unique_id=1384185331]
+anchor_left = 0.05
+anchor_top = 0.77
+anchor_right = 0.95
+anchor_bottom = 0.97
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="Title" type="Label" parent="TitleBlock" unique_id=998307410]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 88
+theme_override_colors/font_color = Color(0.97, 0.93, 0.85, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 72
 text = "HOLLOWED"
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="Content" unique_id=1699106855]
+[node name="Subtitle" type="Label" parent="TitleBlock" unique_id=1699106855]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.96, 0.62, 0.27, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 30
 text = "LAST TRANSMISSION"
 horizontal_alignment = 1
 
 [node name="Story" type="Label" parent="Content" unique_id=2107580176]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 26
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 24
 text = "Find the archive. Reach the Dock. Don't let them learn where you are."
 horizontal_alignment = 1
 autowrap_mode = 2
@@ -62,7 +117,11 @@ autowrap_mode = 2
 [node name="Controls" type="Label" parent="Content" unique_id=1385899630]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8, 0.84, 0.88, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 20
 text = "Move: WASD or left stick     Sprint: SHIFT or gamepad A (they can hear you)"
 horizontal_alignment = 1
 autowrap_mode = 2
@@ -70,6 +129,10 @@ autowrap_mode = 2
 [node name="BeginPrompt" type="Label" parent="Content" unique_id=1929858361]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.96, 0.62, 0.27, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 26
 text = "PRESS SPACE OR GAMEPAD A TO BEGIN"
 horizontal_alignment = 1
